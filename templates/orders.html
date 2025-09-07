@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Orders</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>All Orders</h1>
+        
+        <div class="orders-container">
+            {% for order in orders %}
+                <div class="order-card">
+                    <div class="order-header">
+                        <h3>{{ order.order_id }}</h3>
+                        <span class="status status-{{ order.status.lower().replace(' ', '-') }}">
+                            {{ order.status }}
+                        </span>
+                    </div>
+                    <div class="order-details">
+                        <p><strong>Customer:</strong> {{ order.customer_name }} ({{ order.customer_id }})</p>
+                        <p><strong>Product:</strong> {{ order.product }}</p>
+                        <p><strong>Quantity:</strong> {{ order.quantity }}</p>
+                        <p><strong>Cost:</strong> ₹{{ order.product_cost }}</p>
+                        <p><strong>Email:</strong> {{ order.user_email }}</p>
+                        <p><strong>Created:</strong> {{ order.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        
+        <div class="links">
+            <a href="/">Place New Order</a>
+        </div>
+    </div>
+</body>
+</html>
